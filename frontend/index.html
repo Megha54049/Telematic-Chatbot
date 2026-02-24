@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🚛 Telematics Chatbot</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="logo">
+                <h2>🚛 Telematics</h2>
+                <p>Fleet Assistant</p>
+            </div>
+            
+            <div class="new-chat">
+                <button id="newChatBtn" class="new-chat-btn" onclick="newChat()">
+                    <span>+</span> New Chat
+                </button>
+            </div>
+            
+            <div class="conversations-list" id="conversationsList">
+                <h3>Recent Chats</h3>
+                <!-- Conversations will be loaded here -->
+            </div>
+            
+            <div class="user-info">
+                <div class="user-avatar">👤</div>
+                <div class="user-details">
+                    <span class="user-name">Guest User</span>
+                    <span class="user-id" id="userId">user-123</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Main Chat Area -->
+        <div class="chat-area">
+            <div class="chat-header">
+                <h2>Fleet Assistant</h2>
+                <div class="status">
+                    <span class="status-dot"></span>
+                    <span id="connectionStatus">Connected</span>
+                </div>
+            </div>
+            
+            <div class="messages-container" id="messagesContainer">
+                <!-- Welcome message -->
+                <div class="message assistant">
+                    <div class="message-avatar">🤖</div>
+                    <div class="message-content">
+                        <div class="message-sender">Fleet Assistant</div>
+                        <div class="message-text">
+                            Hello! I'm your telematics assistant. I can help you with:
+                            <br><br>
+                            • List all vehicles in your fleet<br>
+                            • Check vehicle status (e.g., "status of truck 123")<br>
+                            • Find vehicle location (e.g., "where is vehicle 123")<br>
+                            • Search for vehicles<br>
+                            • Fleet statistics<br>
+                            <br>
+                            What would you like to know?
+                        </div>
+                        <div class="message-time">Just now</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="input-container">
+                <textarea 
+                    id="messageInput" 
+                    placeholder="Type your message here..." 
+                    rows="1"
+                    onkeydown="handleKeyDown(event)"
+                ></textarea>
+                <button id="sendButton" onclick="sendMessage()">
+                    <span>📤</span> Send
+                </button>
+            </div>
+            
+            <div class="suggestions">
+                <button class="suggestion-btn" onclick="suggestCommand('list all vehicles')">📋 List vehicles</button>
+                <button class="suggestion-btn" onclick="suggestCommand('how many vehicles')">📊 Fleet count</button>
+                <button class="suggestion-btn" onclick="suggestCommand('help')">❓ Help</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="app.js"></script>
+</body>
+</html>
